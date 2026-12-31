@@ -14,7 +14,7 @@ export default function TaskDetailsScreen() {
 
 
   const handleSaveTask = (form: TaskEditFormData) : void => {
-    updateTask(task.id,form);
+    updateTask(task?.id,form);
     setIsEditing(false);
   }
 
@@ -30,17 +30,49 @@ export default function TaskDetailsScreen() {
     );
   }
 
-  return (
-    <SafeAreaView style={styles.container} edges={['left','right','bottom']}>
-      <Text style={styles.title}>{task.title}</Text>
-      <Text>Task ID : {task.id}</Text>
-      <Text>Title : {task.title}</Text>
-      <Text>Description : {task.description}</Text>
-      <Text>Priority : {task.priority}</Text>
+return (
+  <SafeAreaView
+    style={styles.container}
+    edges={["left", "right", "bottom"]}
+  >
+    {isEditing ? (
+      <TaskEditForm
+        task={task}
+        onSave={handleSaveTask}
+        onCancel={() => setIsEditing(false)}
+      />
+    ) : (
+      <>
+        <Text style={styles.title}>
+          {task.title}
+        </Text>
 
-      <Text>Status : {task.isCompleted ? "Completed" : "Pending"}</Text>
-    </SafeAreaView>
-  );
+        <Text>Task ID: {task.id}</Text>
+
+        <Text>
+          Description: {task.description}
+        </Text>
+
+        <Text>Priority: {task.priority}</Text>
+
+        <Text>
+          Status: {task.isCompleted
+            ? "Completed"
+            : "Pending"}
+        </Text>
+
+        <Pressable
+          style={styles.editButton}
+          onPress={() => setIsEditing(true)}
+        >
+          <Text style={styles.editButtonText}>
+            Edit Task
+          </Text>
+        </Pressable>
+      </>
+    )}
+  </SafeAreaView>
+);
 }
 
 const styles = StyleSheet.create({
@@ -54,4 +86,16 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color:"#023E8A"
   },
+  editButton: {
+  backgroundColor: "#4366F1",
+  padding: 14,
+  borderRadius: 12,
+  alignItems: "center",
+  marginTop: 16,
+},
+editButtonText: {
+  color: "#FFFFFF",
+  fontSize: 16,
+  fontWeight: "600",
+},
 });
